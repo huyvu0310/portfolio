@@ -2,11 +2,17 @@ import Image from "next/image";
 import { projects, type Project } from "@/data/portfolio-data";
 import { Reveal } from "../reveal";
 import { SectionHeading } from "../section-heading";
+import { TechBadge } from "../tech-badge";
 
-/** Gradient cover — renders the real image when provided, monogram placeholder otherwise. */
+/** Cover with per-project hue — real image when provided, tinted monogram otherwise. */
 function ProjectCover({ project }: { project: Project }) {
   return (
-    <div className="relative flex h-32 items-center justify-center overflow-hidden bg-gradient-to-br from-accent/15 via-accent/5 to-transparent">
+    <div
+      className="relative flex h-32 items-center justify-center overflow-hidden"
+      style={{
+        background: `linear-gradient(135deg, color-mix(in srgb, ${project.color} 16%, transparent), color-mix(in srgb, ${project.color} 5%, transparent), transparent)`,
+      }}
+    >
       {project.image ? (
         <Image
           src={project.image}
@@ -16,7 +22,12 @@ function ProjectCover({ project }: { project: Project }) {
           className="object-cover"
         />
       ) : (
-        <span className="text-5xl font-bold text-accent/40">
+        <span
+          className="text-5xl font-bold"
+          style={{
+            color: `color-mix(in srgb, ${project.color} 45%, transparent)`,
+          }}
+        >
           {project.name.replace(/[^A-Za-z]/g, "").slice(0, 2)}
         </span>
       )}
@@ -31,12 +42,7 @@ function TechBadges({ tech }: { tech: readonly string[] }) {
   return (
     <div className="mt-4 flex flex-wrap gap-1.5">
       {tech.map((t) => (
-        <span
-          key={t}
-          className="rounded-md bg-accent-soft px-2 py-1 text-xs font-medium text-accent"
-        >
-          {t}
-        </span>
+        <TechBadge key={t} name={t} size="sm" />
       ))}
     </div>
   );
@@ -91,7 +97,14 @@ export function Projects() {
               <Reveal key={p.name} delay={(i % 2) * 0.08}>
                 <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-accent/40">
                   <div className="mb-2 flex items-start justify-between gap-3">
-                    <h4 className="font-semibold">{p.name}</h4>
+                    <h4 className="flex items-center gap-2 font-semibold">
+                      <span
+                        aria-hidden
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ background: p.color }}
+                      />
+                      {p.name}
+                    </h4>
                     <span className="shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 text-xs text-muted">
                       {p.role}
                     </span>

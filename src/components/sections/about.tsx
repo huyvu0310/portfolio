@@ -39,7 +39,13 @@ export function About() {
         {about.focusAreas.map((f, i) => (
           <Reveal key={f.title} delay={i * 0.08}>
             <div className="flex h-full gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-accent/40">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-xl text-accent">
+              <span
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xl"
+                style={{
+                  color: f.color,
+                  background: `color-mix(in srgb, ${f.color} 10%, transparent)`,
+                }}
+              >
                 <i aria-hidden className={f.icon} />
               </span>
               <div>

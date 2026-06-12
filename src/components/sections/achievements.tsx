@@ -15,7 +15,13 @@ export function Achievements() {
           {achievements.map((a, i) => (
             <Reveal key={a.title} delay={(i % 2) * 0.08}>
               <div className="flex h-full gap-4 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-accent/40">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent-2/20 to-accent/10 text-2xl text-accent">
+                <span
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-2xl"
+                  style={{
+                    color: a.color,
+                    background: `color-mix(in srgb, ${a.color} 10%, transparent)`,
+                  }}
+                >
                   <i aria-hidden className={a.icon} />
                 </span>
                 <div>

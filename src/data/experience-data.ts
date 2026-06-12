@@ -58,21 +58,25 @@ export const experiences: Experience[] = [
 export const achievements = [
   {
     icon: "ri-cloud-line",
+    color: "#ec7211",
     title: "Large-scale AWS architecture",
     desc: "Designed and maintained systems on ECS Fargate with Application Load Balancers, microservices, and cross-account AWS access via STS credential management.",
   },
   {
     icon: "ri-git-merge-line",
+    color: "#fc6d26",
     title: "CI/CD automation",
     desc: "Implemented GitLab CI/CD pipelines, Docker build automation, deployment automation, and release versioning workflows.",
   },
   {
     icon: "ri-puzzle-2-line",
+    color: "#8b5cf6",
     title: "Platform engineering",
     desc: "Created strategies for module versioning, automated git tagging, release-note generation, and shared platform components.",
   },
   {
     icon: "ri-restart-line",
+    color: "#0d9488",
     title: "Legacy modernization",
     desc: "Migrated PHP/Symfony monoliths to NestJS, TypeScript, and cloud-native services — improving scalability and maintainability.",
   },

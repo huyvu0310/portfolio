@@ -51,7 +51,7 @@ export function Navbar() {
             })()}
           </span>
           <span className="text-base font-bold tracking-tight">
-            {profile.name.split(" ").slice(-1)}
+            Felius
             <span className="text-accent">.</span>
           </span>
         </a>

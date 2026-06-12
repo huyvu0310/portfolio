@@ -3,12 +3,15 @@
 export type SkillGroup = {
   title: string;
   icon: string;
+  /** Accent hue for the group header icon chip */
+  color: string;
   skills: string[];
 };
 
 export const skillGroups: SkillGroup[] = [
   {
     title: "Backend",
+    color: "#539e43",
     icon: "ri-server-line",
     skills: [
       "Node.js",
@@ -26,6 +29,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Frontend",
+    color: "#0ea5e9",
     icon: "ri-layout-4-line",
     skills: [
       "React",
@@ -39,6 +43,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Databases",
+    color: "#336791",
     icon: "ri-database-2-line",
     skills: [
       "PostgreSQL",
@@ -52,6 +57,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "AWS Cloud",
+    color: "#ec7211",
     icon: "ri-cloud-line",
     skills: [
       "Lambda",
@@ -70,6 +76,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "DevOps & CI/CD",
+    color: "#fc6d26",
     icon: "ri-git-merge-line",
     skills: [
       "GitLab CI/CD",
@@ -83,6 +90,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Architecture & Practices",
+    color: "#8b5cf6",
     icon: "ri-node-tree",
     skills: [
       "Microservices",

@@ -35,16 +35,19 @@ export const about = {
   focusAreas: [
     {
       icon: "ri-server-line",
+      color: "#6366f1",
       title: "Backend & APIs",
       desc: "Scalable Node.js / NestJS services, event-driven microservices with Kafka, REST & GraphQL APIs, serverless on AWS Lambda.",
     },
     {
       icon: "ri-cloud-line",
+      color: "#ec7211",
       title: "Cloud & infrastructure",
       desc: "AWS (ECS Fargate, Lambda, CloudFront, Cognito), multi-account architecture, CI/CD pipelines, observability, reliable deployments.",
     },
     {
       icon: "ri-team-line",
+      color: "#0d9488",
       title: "Technical leadership",
       desc: "Led teams up to 16 engineers — architecture ownership, code reviews, mentoring, and stakeholder coordination.",
     },

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "remixicon/fonts/remixicon.css";
+@import "devicon/devicon.min.css";
 
 /* Enable class-based dark mode (toggled by next-themes) */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -46,8 +47,12 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
-* {
-  border-color: var(--border);
+/* Default border color — kept in the base layer so Tailwind utilities
+   (border-transparent, border-accent/30, …) can still override it. */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 }
 
 html {
@@ -89,6 +94,16 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Devicon glyphs whose brand color is near-black — lighten in dark theme */
+.dark .devicon-express-original.colored,
+.dark .devicon-nextjs-plain.colored,
+.dark .devicon-apachekafka-original.colored,
+.dark .devicon-fastify-plain.colored,
+.dark .devicon-symfony-original.colored,
+.dark .devicon-prisma-original.colored {
+  color: var(--foreground);
 }
 
 /* Frosted glass surface for stat cards */
