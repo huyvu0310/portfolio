@@ -2,22 +2,34 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { entrances, type EntranceVariant } from "@/lib/motion-variants";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 type RevealProps = {
   children: ReactNode;
   delay?: number;
   className?: string;
+  /** Entrance style — defaults to the original fade-rise. */
+  variant?: EntranceVariant;
 };
 
-/** Fade-and-rise on scroll into view. Reused by every section. */
-export function Reveal({ children, delay = 0, className }: RevealProps) {
+/** Scroll-into-view entrance. Reduced motion collapses to a plain fade. */
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+  variant = "rise",
+}: RevealProps) {
+  const reduced = useReducedMotion();
+
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial="hidden"
+      whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      variants={entrances[reduced ? "fade" : variant]}
+      custom={delay}
     >
       {children}
     </motion.div>

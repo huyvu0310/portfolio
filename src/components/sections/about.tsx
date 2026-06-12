@@ -1,44 +1,70 @@
-import { about } from "@/data/portfolio-data";
+import { about, profile } from "@/data/portfolio-data";
 import { Reveal } from "../reveal";
 import { SectionHeading } from "../section-heading";
+import { Spotlight } from "../ui/spotlight";
+
+/** Renders `**…**` spans from the data as accent-highlighted keywords. */
+function Highlighted({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+        i % 2 === 1 ? (
+          <strong key={i} className="font-semibold text-accent">
+            {part}
+          </strong>
+        ) : (
+          part
+        )
+      )}
+    </>
+  );
+}
+
+/** Quick contact facts shown in the bento's bottom strip. */
+const quickFacts = [
+  { icon: "ri-map-pin-line", label: profile.location },
+  { icon: "ri-mail-line", label: profile.email, href: `mailto:${profile.email}` },
+  { icon: "ri-download-2-line", label: "Download CV", href: profile.resumeUrl },
+] as const;
 
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-5xl px-5 py-24">
       <SectionHeading eyebrow="01 — About" title="A bit about me" />
 
-      <div className="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-14">
-        {/* Photo placeholder — swap for a real portrait later */}
-        <Reveal>
-          <div className="relative mx-auto w-full max-w-xs md:max-w-none">
+      {/* Bento grid: photo | prose, focus tiles, quick facts */}
+      <div className="grid gap-4 md:grid-cols-6">
+        {/* Photo placeholder — compact tile; swap for a real portrait later */}
+        <Reveal variant="scale" className="md:col-span-2">
+          <div className="relative h-full">
             <div
               aria-hidden
-              className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-accent-2/25 to-accent/10 blur-xl"
+              className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-accent-2/25 to-accent/10 blur-xl"
             />
-            <div className="relative grid aspect-[4/5] place-items-center rounded-3xl border-2 border-dashed border-accent/30 bg-card text-center">
+            <div className="relative grid h-full min-h-44 place-items-center rounded-2xl border-2 border-dashed border-accent/30 bg-card text-center">
               <div className="px-6 text-muted">
-                <i aria-hidden className="ri-user-smile-line text-5xl text-accent/50" />
-                <p className="mt-3 text-sm font-medium">Photo coming soon</p>
+                <i aria-hidden className="ri-user-smile-line text-4xl text-accent/50" />
+                <p className="mt-2 text-sm font-medium">Photo coming soon</p>
               </div>
             </div>
           </div>
         </Reveal>
 
-        {/* Prose */}
-        <div className="space-y-5 self-center">
-          {about.paragraphs.map((p, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <p className="leading-relaxed text-muted">{p}</p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
+        {/* Prose tile — key facts highlighted for fast recruiter scanning */}
+        <Reveal variant="left" className="md:col-span-4">
+          <div className="h-full space-y-4 rounded-2xl border border-border bg-card p-6">
+            {about.paragraphs.map((p, i) => (
+              <p key={i} className="leading-relaxed text-muted">
+                <Highlighted text={p} />
+              </p>
+            ))}
+          </div>
+        </Reveal>
 
-      {/* Focus areas */}
-      <div className="mt-12 grid gap-4 md:grid-cols-3">
+        {/* Focus tiles */}
         {about.focusAreas.map((f, i) => (
-          <Reveal key={f.title} delay={i * 0.08}>
-            <div className="flex h-full gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-accent/40">
+          <Reveal key={f.title} delay={i * 0.08} className="md:col-span-2">
+            <Spotlight className="flex h-full gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-accent/40">
               <span
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xl"
                 style={{
@@ -52,9 +78,33 @@ export function About() {
                 <h3 className="font-bold">{f.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{f.desc}</p>
               </div>
-            </div>
+            </Spotlight>
           </Reveal>
         ))}
+
+        {/* Quick facts strip */}
+        <Reveal variant="right" delay={0.16} className="md:col-span-6">
+          <div className="flex h-full flex-wrap items-center justify-center gap-x-8 gap-y-2.5 rounded-2xl border border-border bg-card px-5 py-4">
+            {quickFacts.map((f) =>
+              "href" in f && f.href ? (
+                <a
+                  key={f.label}
+                  href={f.href}
+                  className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+                >
+                  <i aria-hidden className={`${f.icon} text-accent`} /> {f.label}
+                </a>
+              ) : (
+                <span
+                  key={f.label}
+                  className="inline-flex items-center gap-2 text-sm text-muted"
+                >
+                  <i aria-hidden className={`${f.icon} text-accent`} /> {f.label}
+                </span>
+              )
+            )}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

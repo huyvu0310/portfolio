@@ -1,34 +1,60 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { about, profile } from "@/data/portfolio-data";
-import { ParticleNetwork } from "../particle-network";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { Hero3D } from "../three/hero-3d";
+import { CountUp } from "../ui/count-up";
+import { Magnetic } from "../ui/magnetic";
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
+/** Parent orchestrates the stagger; children animate per `item`. */
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
 };
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+
+  // Reduced motion: entrance collapses to a plain fade (no slide).
+  const item = reduced
+    ? { hidden: { opacity: 0 }, show: { opacity: 1 } }
+    : { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } };
+
+  // Parallax: bg layers drift at different rates as the hero scrolls away.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const gridY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const glowY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+
   return (
     <section
+      ref={sectionRef}
       id="hero"
       className="relative flex min-h-screen items-center overflow-hidden px-5 pt-16"
     >
-      {/* layered background: grid + particles + warm glow */}
-      <div aria-hidden className="absolute inset-0 bg-grid" />
-      <ParticleNetwork />
-      <div
+      {/* layered background: grid + particles + warm glow (parallax depths) */}
+      <motion.div
+        aria-hidden
+        className="absolute inset-0 bg-grid"
+        style={{ y: reduced ? 0 : gridY }}
+      />
+      <Hero3D />
+      <motion.div
         aria-hidden
         className="pointer-events-none absolute -left-40 top-1/4 h-[34rem] w-[34rem] rounded-full blur-[130px]"
-        style={{ background: "var(--glow)" }}
+        style={{ background: "var(--glow)", y: reduced ? 0 : glowY }}
       />
 
       <motion.div
         className="relative mx-auto grid w-full max-w-5xl items-center gap-12 lg:grid-cols-[1.2fr_1fr]"
         initial="hidden"
         animate="show"
-        transition={{ staggerChildren: 0.1 }}
+        variants={container}
       >
         {/* ---------- Left: identity ---------- */}
         <div>
@@ -73,19 +99,23 @@ export function Hero() {
           </motion.div>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-2 to-accent px-6 py-3 text-sm font-bold text-white shadow-lg shadow-accent/25 transition-transform hover:-translate-y-0.5"
-            >
-              Explore projects <i aria-hidden className="ri-arrow-right-line" />
-            </a>
-            <a
-              href={profile.resumeUrl}
-              download
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-bold transition-colors hover:border-accent/40 hover:text-accent"
-            >
-              <i aria-hidden className="ri-download-2-line" /> Download CV
-            </a>
+            <Magnetic>
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-2 to-accent px-6 py-3 text-sm font-bold text-white shadow-lg shadow-accent/25 transition-transform hover:-translate-y-0.5"
+              >
+                Explore projects <i aria-hidden className="ri-arrow-right-line" />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={profile.resumeUrl}
+                download
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-bold transition-colors hover:border-accent/40 hover:text-accent"
+              >
+                <i aria-hidden className="ri-download-2-line" /> Download CV
+              </a>
+            </Magnetic>
             <a
               href="#contact"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-bold transition-colors hover:border-accent/40 hover:text-accent"
@@ -99,7 +129,9 @@ export function Hero() {
         <motion.div variants={item} className="grid grid-cols-2 gap-4">
           {about.highlights.map((h) => (
             <div key={h.label} className="glass rounded-2xl p-5">
-              <p className="text-3xl font-bold text-gradient">{h.value}</p>
+              <p className="text-3xl font-bold text-gradient">
+                <CountUp value={h.value} />
+              </p>
               <p className="mt-1 text-sm text-muted">{h.label}</p>
             </div>
           ))}

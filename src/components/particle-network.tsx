@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 type Node = { x: number; y: number; vx: number; vy: number };
 
@@ -11,16 +12,13 @@ type Node = { x: number; y: number; vx: number; vy: number };
  */
 export function ParticleNetwork() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
     let width = 0;
     let height = 0;
@@ -101,12 +99,18 @@ export function ParticleNetwork() {
 
     resize();
     draw();
-    window.addEventListener("resize", resize);
+    // In reduced-motion mode there's no rAF loop, so repaint the static
+    // frame after each resize (which clears the canvas).
+    const onResize = () => {
+      resize();
+      if (reduceMotion) draw();
+    };
+    window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <canvas

@@ -21,10 +21,11 @@ export const profile = {
 } as const;
 
 export const about = {
+  /** `**…**` spans render highlighted (see Highlighted in about.tsx). */
   paragraphs: [
-    "I'm a Senior Software Engineer with 6+ years of professional experience building scalable, cloud-native applications. Starting as an intern and progressing through engineering and technical-leadership roles, I've designed, developed, and operated enterprise-grade systems on AWS.",
-    "My core expertise is backend development with Node.js and TypeScript — particularly NestJS, microservices, and serverless architectures — paired with strong full-stack capabilities in React and Angular that let me deliver end-to-end features from UI to infrastructure.",
-    "Beyond hands-on development, I've led engineering teams of up to 16, mentored developers, driven technical decisions, and coordinated with stakeholders to ship business-critical software.",
+    "I'm a Senior Software Engineer with **6+ years** of professional experience building **scalable, cloud-native applications**. Starting as an intern and progressing through engineering and technical-leadership roles, I've designed, developed, and operated **enterprise-grade systems on AWS**.",
+    "My core expertise is backend development with **Node.js and TypeScript** — particularly **NestJS, microservices, and serverless architectures** — paired with strong full-stack capabilities in **React and Angular** that let me deliver end-to-end features from UI to infrastructure.",
+    "Beyond hands-on development, I've **led engineering teams of up to 16**, mentored developers, driven technical decisions, and coordinated with stakeholders to ship **business-critical software**.",
   ],
   highlights: [
     { value: "6+", label: "Years of experience" },
@@ -58,8 +59,8 @@ export const about = {
 export const navLinks = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ] as const;

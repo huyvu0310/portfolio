@@ -1,8 +1,14 @@
+"use client";
+
 import Image from "next/image";
+import { useCallback, useState } from "react";
 import { projects, type Project } from "@/data/portfolio-data";
+import { ProjectModal } from "../project-modal";
 import { Reveal } from "../reveal";
 import { SectionHeading } from "../section-heading";
 import { TechBadge } from "../tech-badge";
+import { Spotlight } from "../ui/spotlight";
+import { Tilt } from "../ui/tilt";
 
 /** Cover with per-project hue — real image when provided, tinted monogram otherwise. */
 function ProjectCover({ project }: { project: Project }) {
@@ -24,9 +30,7 @@ function ProjectCover({ project }: { project: Project }) {
       ) : (
         <span
           className="text-5xl font-bold"
-          style={{
-            color: `color-mix(in srgb, ${project.color} 45%, transparent)`,
-          }}
+          style={{ color: `color-mix(in srgb, ${project.color} 45%, transparent)` }}
         >
           {project.name.replace(/[^A-Za-z]/g, "").slice(0, 2)}
         </span>
@@ -48,18 +52,45 @@ function TechBadges({ tech }: { tech: readonly string[] }) {
   );
 }
 
+/** Invisible stretched trigger making the whole card open the case study. */
+function CardTrigger({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={`Open ${project.name} case study`}
+      onClick={onOpen}
+      className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+    />
+  );
+}
+
+const caseStudyHint = (
+  <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+    Case study <i aria-hidden className="ri-arrow-right-line" />
+  </span>
+);
+
 export function Projects() {
   const featured = projects.filter((p) => p.featured);
   const more = projects.filter((p) => !p.featured);
+  const [selected, setSelected] = useState<Project | null>(null);
+  // Stable callback so the modal's focus trap doesn't re-run on re-renders.
+  const closeModal = useCallback(() => setSelected(null), []);
 
   return (
-    <section id="projects" className="mx-auto max-w-5xl px-5 py-24">
-      <SectionHeading eyebrow="03 — Work" title="Featured projects" />
+    <section id="projects" className="border-y border-border bg-card/40">
+      <div className="mx-auto max-w-5xl px-5 py-24">
+      <SectionHeading eyebrow="04 — Work" title="Featured projects" animate />
 
       <div className="grid gap-6 sm:grid-cols-2">
         {featured.map((p, i) => (
-          <Reveal key={p.name} delay={(i % 2) * 0.08}>
-            <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-accent/40">
+          <Reveal key={p.name} delay={(i % 2) * 0.08} variant="scale" className="h-full">
+            <Tilt className="h-full">
+            <Spotlight
+              as="article"
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:border-accent/40"
+            >
+              <CardTrigger project={p} onOpen={() => setSelected(p)} />
               <ProjectCover project={p} />
 
               <div className="flex flex-1 flex-col p-6">
@@ -78,8 +109,10 @@ export function Projects() {
                 </p>
 
                 <TechBadges tech={p.tech} />
+                {caseStudyHint}
               </div>
-            </article>
+            </Spotlight>
+            </Tilt>
           </Reveal>
         ))}
       </div>
@@ -95,7 +128,8 @@ export function Projects() {
           <div className="grid gap-4 sm:grid-cols-2">
             {more.map((p, i) => (
               <Reveal key={p.name} delay={(i % 2) * 0.08}>
-                <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-accent/40">
+                <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-accent/40">
+                  <CardTrigger project={p} onOpen={() => setSelected(p)} />
                   <div className="mb-2 flex items-start justify-between gap-3">
                     <h4 className="flex items-center gap-2 font-semibold">
                       <span
@@ -113,12 +147,16 @@ export function Projects() {
                     {p.blurb}
                   </p>
                   <TechBadges tech={p.tech} />
+                  {caseStudyHint}
                 </article>
               </Reveal>
             ))}
           </div>
         </>
       )}
+
+      <ProjectModal project={selected} onClose={closeModal} />
+      </div>
     </section>
   );
 }

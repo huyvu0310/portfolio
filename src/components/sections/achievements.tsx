@@ -4,11 +4,12 @@ import { SectionHeading } from "../section-heading";
 
 export function Achievements() {
   return (
-    <section id="achievements" className="border-y border-border bg-card/40">
+    <section id="achievements">
       <div className="mx-auto max-w-5xl px-5 py-24">
         <SectionHeading
-          eyebrow="04 — Highlights"
+          eyebrow="05 — Highlights"
           title="Notable technical achievements"
+          animate
         />
 
         <div className="grid gap-4 sm:grid-cols-2">

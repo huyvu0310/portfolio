@@ -57,6 +57,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep layout stable when the project modal locks body scroll */
+  scrollbar-gutter: stable;
   /* Small offset so a clicked section's heading lands just under the fixed
      navbar; the section's own top padding tucks behind the translucent bar
      instead of stacking into a large empty gap. */
@@ -74,6 +76,13 @@ body {
 ::selection {
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+/* ---------- Motion tokens (consumed by CSS animations & utilities) ---------- */
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.3s;
+  --dur-med: 0.55s;
 }
 
 /* ---------- Reusable design utilities ---------- */
@@ -94,6 +103,137 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* CSS-only 3D tech orbit: ring spins, chips counter-rotate to face viewer. */
+.orbit-stage {
+  perspective: 1100px;
+  height: 190px;
+  max-width: 580px;
+}
+.orbit-tilt {
+  height: 100%;
+  transform: rotateX(-12deg);
+  transform-style: preserve-3d;
+}
+.orbit-ring {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: orbit-spin 30s linear infinite;
+}
+.orbit-stage:hover .orbit-ring,
+.orbit-stage:hover .orbit-chip {
+  animation-play-state: paused;
+}
+.orbit-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -24px 0 0 -24px;
+  transform: rotateY(var(--angle)) translateZ(235px);
+  transform-style: preserve-3d;
+}
+.orbit-chip {
+  animation: orbit-counter-spin 30s linear infinite;
+}
+@keyframes orbit-spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes orbit-counter-spin {
+  from {
+    transform: rotateX(12deg) rotateY(calc(var(--angle) * -1));
+  }
+  to {
+    transform: rotateX(12deg) rotateY(calc(var(--angle) * -1 - 360deg));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orbit-ring,
+  .orbit-chip {
+    animation: none;
+  }
+  /* Static ring: chips still face the viewer instead of edge-on/mirrored */
+  .orbit-chip {
+    transform: rotateX(12deg) rotateY(calc(var(--angle) * -1));
+  }
+}
+
+/* Theme switch: circular reveal from the toggle button (View Transitions API,
+   progressive enhancement — vars set by themeRipple()). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-ripple 0.45s ease-out;
+}
+@keyframes theme-ripple {
+  from {
+    clip-path: circle(0px at var(--ripple-x, 50%) var(--ripple-y, 50%));
+  }
+  to {
+    clip-path: circle(
+      var(--ripple-r, 150vmax) at var(--ripple-x, 50%) var(--ripple-y, 50%)
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* Infinite tech ticker — duplicated track shifts by exactly one half. */
+.marquee {
+  animation: marquee-scroll 45s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+  .marquee-wrap {
+    overflow-x: auto;
+  }
+}
+
+/* Cursor-tracked spotlight glow on cards (vars set by Spotlight component).
+   Fine pointers + motion-enabled users only — inert on touch. */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spotlight {
+    position: relative;
+  }
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-fast) ease;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      var(--glow),
+      transparent 70%
+    );
+  }
+  .spotlight:hover::after {
+    opacity: 1;
+  }
 }
 
 /* Devicon glyphs whose brand color is near-black — lighten in dark theme */
