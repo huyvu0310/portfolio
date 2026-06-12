@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "remixicon/fonts/remixicon.css";
+
+/* Enable class-based dark mode (toggled by next-themes) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens: light theme (warm) ---------- */
+:root {
+  --background: #fdf8f5;
+  --foreground: #1c1714;
+  --muted: #6f655f; /* ≥4.5:1 on background & cards (WCAG AA small text) */
+  --card: #ffffff;
+  --border: #efe5df;
+  --grid: rgba(28, 23, 20, 0.04);
+  --accent: #d8400e; /* orange-red, darkened to ~4.5:1 on white */
+  --accent-2: #ff8a2b; /* warm orange (gradient start) */
+  --accent-soft: #fdeee6;
+  --glow: rgba(239, 77, 24, 0.16);
+}
+
+/* ---------- Design tokens: dark theme ---------- */
+.dark {
+  --background: #14100e;
+  --foreground: #f5efea;
+  --muted: #a89f99;
+  --card: #1d1714;
+  --border: #2e2521;
+  --grid: rgba(245, 239, 234, 0.04);
+  --accent: #ff7338;
+  --accent-2: #ffae5c;
+  --accent-soft: #2a1c14;
+  --glow: rgba(255, 115, 56, 0.18);
+}
+
+/* Expose tokens to Tailwind utilities (bg-accent, text-muted, from-accent-2…) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-jetbrains-mono);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Small offset so a clicked section's heading lands just under the fixed
+     navbar; the section's own top padding tucks behind the translucent bar
+     instead of stacking into a large empty gap. */
+  scroll-padding-top: 1rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-monospace, "SFMono-Regular", monospace;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- Reusable design utilities ---------- */
+
+/* Faint blueprint grid for hero background */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 58px 58px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 55%, transparent 100%);
+}
+
+/* Warm accent text gradient (used on the highlighted heading word) */
+.text-gradient {
+  background: linear-gradient(115deg, var(--accent-2), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted glass surface for stat cards */
+.glass {
+  background: color-mix(in srgb, var(--card) 65%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+}
