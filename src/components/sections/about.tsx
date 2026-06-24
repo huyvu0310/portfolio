@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { about, profile } from "@/data/portfolio-data";
 import { Reveal } from "../reveal";
 import { SectionHeading } from "../section-heading";
@@ -34,18 +35,25 @@ export function About() {
 
       {/* Bento grid: photo | prose, focus tiles, quick facts */}
       <div className="grid gap-4 md:grid-cols-6">
-        {/* Photo placeholder — compact tile; swap for a real portrait later */}
+        {/* Portrait — transparent cutout on an accent-gradient backdrop */}
         <Reveal variant="scale" className="md:col-span-2">
           <div className="relative h-full">
             <div
               aria-hidden
               className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-accent-2/25 to-accent/10 blur-xl"
             />
-            <div className="relative grid h-full min-h-44 place-items-center rounded-2xl border-2 border-dashed border-accent/30 bg-card text-center">
-              <div className="px-6 text-muted">
-                <i aria-hidden className="ri-user-smile-line text-4xl text-accent/50" />
-                <p className="mt-2 text-sm font-medium">Photo coming soon</p>
-              </div>
+            <div className="relative h-full min-h-80 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-accent-soft to-card">
+              {/* faint grid keeps the backdrop from reading flat */}
+              <div aria-hidden className="absolute inset-0 bg-grid opacity-60" />
+              {/* cutout fills the tile, anchored bottom so the body sits on the base */}
+              <Image
+                src={profile.photo}
+                alt={`${profile.name}, ${profile.title}`}
+                fill
+                priority
+                sizes="(min-width: 768px) 22rem, 80vw"
+                className="object-cover object-bottom drop-shadow-xl"
+              />
             </div>
           </div>
         </Reveal>

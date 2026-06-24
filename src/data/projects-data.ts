@@ -20,6 +20,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "Repeat.gg",
+    image: "/repeat.webp",
     details: [
       "Developed features for a large-scale esports tournament platform serving millions of users.",
       "Built tournament registration, matchmaking, rewards, and player engagement features.",
@@ -53,6 +54,7 @@ export const projects: Project[] = [
   },
   {
     name: "Acconto",
+    image: "/acconto.webp",
     details: [
       "Built AI-powered document processing workflows using OpenAI and AWS Textract.",
       "Developed backend services for document extraction, validation, and workflow automation.",
@@ -86,6 +88,7 @@ export const projects: Project[] = [
   },
   {
     name: "VizPlatform",
+    image: "/vizplatform.webp",
     details: [
       "Developed reusable platform modules: authentication, audit logging, multi-language support, and user management.",
       "Built scalable microservice architecture deployed on AWS.",

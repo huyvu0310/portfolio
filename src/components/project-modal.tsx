@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { useRef } from "react";
 import type { Project } from "@/data/portfolio-data";
 import { EASE_OUT_EXPO } from "@/lib/motion-variants";
@@ -48,6 +49,26 @@ export function ProjectModal({
             transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
             className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border bg-card shadow-2xl"
           >
+            {/* cover banner — only when the project has a real image */}
+            {project.image && (
+              <div className="relative h-48 w-full overflow-hidden">
+                <Image
+                  src={project.image}
+                  alt={`${project.name} screenshot`}
+                  fill
+                  sizes="(min-width: 672px) 672px, 100vw"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-0"
+                  style={{
+                    background: `linear-gradient(to top, var(--card), transparent 55%)`,
+                  }}
+                />
+              </div>
+            )}
+
             {/* tinted header */}
             <div
               className="flex items-start justify-between gap-4 p-6 pb-4"

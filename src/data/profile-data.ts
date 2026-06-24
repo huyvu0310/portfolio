@@ -13,6 +13,8 @@ export const profile = {
   phone: "+84 398 68 7788",
   /** CV served from /public for the download button. */
   resumeUrl: "/VuDuong_CV.pdf",
+  /** Transparent-background portrait in /public (shown in the About tile). */
+  photo: "/me.png",
   // TODO: replace with your real profile URLs
   socials: {
     github: "https://github.com/duonghuyvu",
