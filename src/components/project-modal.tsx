@@ -51,20 +51,19 @@ export function ProjectModal({
           >
             {/* cover banner — only when the project has a real image */}
             {project.image && (
-              <div className="relative h-48 w-full overflow-hidden">
+              <div
+                className="relative h-44 w-full overflow-hidden"
+                style={{
+                  background: `linear-gradient(135deg, color-mix(in srgb, ${project.color} 14%, transparent), transparent)`,
+                }}
+              >
                 <Image
                   src={project.image}
-                  alt={`${project.name} screenshot`}
+                  alt={`${project.name} logo`}
                   fill
                   sizes="(min-width: 672px) 672px, 100vw"
-                  className="object-cover"
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-0"
-                  style={{
-                    background: `linear-gradient(to top, var(--card), transparent 55%)`,
-                  }}
+                  // contain, not cover: wordmark logos must stay fully visible
+                  className="object-contain p-8"
                 />
               </div>
             )}

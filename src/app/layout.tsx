@@ -3,6 +3,7 @@ import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/data/portfolio-data";
+import { siteUrl } from "@/lib/site-url";
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
@@ -11,6 +12,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${profile.name} — ${profile.title}`,
   description: `${profile.headline}. ${profile.tagline}`,
   keywords: [
@@ -29,7 +31,27 @@ export const metadata: Metadata = {
     title: `${profile.name} — ${profile.title}`,
     description: profile.tagline,
     type: "website",
+    url: siteUrl,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} — ${profile.title}`,
+    description: profile.tagline,
+  },
+};
+
+/** JSON-LD Person schema so search engines link the site to the person. */
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.fullName,
+  alternateName: profile.name,
+  jobTitle: "Senior Software Engineer",
+  email: `mailto:${profile.email}`,
+  url: siteUrl,
+  address: { "@type": "PostalAddress", addressLocality: "Da Nang", addressCountry: "VN" },
+  sameAs: [profile.socials.github, profile.socials.linkedin],
+  knowsAbout: ["Node.js", "NestJS", "TypeScript", "React", "AWS", "Microservices"],
 };
 
 export default function RootLayout({
@@ -42,6 +64,10 @@ export default function RootLayout({
       className={`${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           {children}
         </ThemeProvider>

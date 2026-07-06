@@ -2,7 +2,6 @@ import { skillGroups } from "@/data/portfolio-data";
 import { Reveal } from "../reveal";
 import { SectionHeading } from "../section-heading";
 import { TechBadge } from "../tech-badge";
-import { TechOrbitCss } from "../tech-orbit-css";
 import { Spotlight } from "../ui/spotlight";
 
 export function TechStack() {
@@ -10,8 +9,6 @@ export function TechStack() {
     <section id="skills" className="border-y border-border bg-card/40">
       <div className="mx-auto max-w-5xl px-5 py-24">
         <SectionHeading eyebrow="02 — Skills" title="Tech stack" />
-
-        <TechOrbitCss />
 
         <div className="grid gap-8 md:grid-cols-3">
           {skillGroups.map((group, i) => (

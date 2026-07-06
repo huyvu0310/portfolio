@@ -53,6 +53,12 @@ export function ExperienceTimeline({
               </span>
             </div>
             <p className="mt-0.5 text-sm font-medium text-accent">{exp.role}</p>
+            {exp.note && (
+              <p className="mt-0.5 text-xs italic text-muted">
+                <i aria-hidden className="ri-information-line mr-1" />
+                {exp.note}
+              </p>
+            )}
 
             <ul className="mt-3 space-y-2">
               {exp.points.map((point) => (

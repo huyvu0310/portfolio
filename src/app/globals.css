@@ -246,10 +246,21 @@ body {
   color: var(--foreground);
 }
 
-/* Frosted glass surface for stat cards */
+/* Frosted glass surface for stat cards — opaque enough to stay readable
+   over the busy 3D wireframe behind the hero stats */
 .glass {
-  background: color-mix(in srgb, var(--card) 65%, transparent);
+  background: color-mix(in srgb, var(--card) 82%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border);
+}
+
+/* Print / static snapshots: scroll-reveal entrances never fire in print,
+   so force Framer Motion's inline hidden state back to visible */
+@media print {
+  main [style] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }

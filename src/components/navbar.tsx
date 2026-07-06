@@ -51,7 +51,7 @@ export function Navbar() {
             })()}
           </span>
           <span className="text-base font-bold tracking-tight">
-            Felius
+            {profile.name}
             <span className="text-accent">.</span>
           </span>
         </a>

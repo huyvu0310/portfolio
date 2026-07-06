@@ -2,8 +2,13 @@
 
 import { flushSync } from "react-dom";
 
+type ViewTransitionLike = {
+  ready?: Promise<void>;
+  finished?: Promise<void>;
+};
+
 type DocWithViewTransition = Document & {
-  startViewTransition?: (callback: () => void) => unknown;
+  startViewTransition?: (callback: () => void) => ViewTransitionLike;
 };
 
 /**
@@ -33,8 +38,12 @@ export function themeRipple(
   root.style.setProperty("--ripple-y", `${y}px`);
   root.style.setProperty("--ripple-r", `${radius}px`);
 
-  doc.startViewTransition(() => {
+  const transition = doc.startViewTransition(() => {
     // Snapshot must capture the post-theme DOM synchronously.
     flushSync(applyTheme);
   });
+  // Rapid toggles / hidden tabs abort the transition — the theme is already
+  // applied at that point, so swallow the rejection instead of leaking it.
+  transition?.ready?.catch(() => {});
+  transition?.finished?.catch(() => {});
 }

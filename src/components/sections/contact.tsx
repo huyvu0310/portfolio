@@ -53,12 +53,6 @@ export function Contact() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
             <a
-              href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              className="inline-flex items-center gap-2 transition-colors hover:text-accent"
-            >
-              <i aria-hidden className="ri-phone-line text-accent" /> {profile.phone}
-            </a>
-            <a
               href={profile.socials.github}
               target="_blank"
               rel="noreferrer"

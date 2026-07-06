@@ -7,15 +7,13 @@ export const profile = {
   headline:
     "Senior Software Engineer | AWS Cloud Engineer | Node.js & NestJS Expert | Former Technical Lead",
   tagline:
-    "Senior Software Engineer & former Technical Lead — 6+ years building scalable SaaS, microservices, and serverless platforms on AWS with Node.js, NestJS, and React.",
+    "6+ years designing cloud-native SaaS — event-driven microservices and serverless platforms on AWS, delivered end-to-end with Node.js, NestJS, and React.",
   location: "Da Nang, Vietnam",
   email: "duonghuyvu.dev@gmail.com",
-  phone: "+84 398 68 7788",
   /** CV served from /public for the download button. */
   resumeUrl: "/VuDuong_CV.pdf",
   /** Transparent-background portrait in /public (shown in the About tile). */
   photo: "/me.png",
-  // TODO: replace with your real profile URLs
   socials: {
     github: "https://github.com/duonghuyvu",
     linkedin: "https://www.linkedin.com/in/duonghuyvu",
@@ -25,7 +23,7 @@ export const profile = {
 export const about = {
   /** `**…**` spans render highlighted (see Highlighted in about.tsx). */
   paragraphs: [
-    "I'm a Senior Software Engineer with **6+ years** of professional experience building **scalable, cloud-native applications**. Starting as an intern and progressing through engineering and technical-leadership roles, I've designed, developed, and operated **enterprise-grade systems on AWS**.",
+    "I'm a Senior Software Engineer with **6+ years** of professional experience building **scalable, cloud-native applications**. I've designed, developed, and operated **enterprise-grade systems on AWS** — from government platforms to esports products serving **millions of users**.",
     "My core expertise is backend development with **Node.js and TypeScript** — particularly **NestJS, microservices, and serverless architectures** — paired with strong full-stack capabilities in **React and Angular** that let me deliver end-to-end features from UI to infrastructure.",
     "Beyond hands-on development, I've **led engineering teams of up to 16**, mentored developers, driven technical decisions, and coordinated with stakeholders to ship **business-critical software**.",
   ],
@@ -63,6 +61,7 @@ export const navLinks = [
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "achievements", label: "Highlights" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ] as const;

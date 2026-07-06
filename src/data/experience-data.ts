@@ -4,6 +4,8 @@ export type Experience = {
   company: string;
   role: string;
   period: string;
+  /** Optional context line rendered under the role (e.g. concurrent roles). */
+  note?: string;
   points: string[];
 };
 
@@ -13,22 +15,23 @@ export const experiences: Experience[] = [
     role: "Senior Software Engineer",
     period: "Jan 2025 – Present",
     points: [
-      "Deliver end-to-end features across frontend and backend with scalable, high-quality implementations.",
-      "Design microservices with AWS Lambda (Node.js) and NestJS in an event-driven architecture with Kafka.",
-      "Migrate legacy PHP services to NestJS, improving scalability, maintainability, and performance.",
-      "Design and optimize MySQL/MongoDB databases for large-scale data; maintain test coverage with Jest.",
+      "Own end-to-end delivery of product features across a React/Next.js frontend and NestJS backend microservices.",
+      "Design event-driven microservices on AWS Lambda (Node.js) and NestJS, using Kafka as the messaging backbone.",
+      "Lead the migration of legacy PHP/Symfony services to NestJS, retiring legacy infrastructure while keeping the platform live for its users.",
+      "Model and tune MySQL/MongoDB schemas for large-scale tournament data; guard regressions with Jest test coverage.",
     ],
   },
   {
     company: "Original Ventures",
     role: "Senior Software Engineer",
     period: "Aug 2025 – Mar 2026",
+    note: "Concurrent engagement alongside fram^",
     points: [
-      "Built scalable backend services with a microservices architecture on AWS (Lambda, ECS).",
-      "Led migration of legacy services to Node.js/NestJS, reducing technical debt across core modules.",
-      "Designed and optimized MySQL schemas and queries, improving API performance at scale.",
-      "Delivered complex domain features (pharmacy workflows, rental systems) with backward compatibility.",
-      "Improved observability and CI/CD workflows, reducing debugging time and increasing release stability.",
+      "Built backend services in a microservices architecture on AWS (Lambda, ECS) for pharmacy and rental-marketplace products.",
+      "Led the migration of legacy services to Node.js/NestJS, cutting technical debt across the core domain modules.",
+      "Redesigned MySQL schemas and queries behind the highest-traffic API endpoints to keep response times flat as data grew.",
+      "Shipped complex domain features (pharmacy workflows, rental systems) without breaking existing API consumers.",
+      "Hardened observability and CI/CD workflows, shortening debugging cycles and making releases predictable.",
     ],
   },
   {
@@ -36,10 +39,10 @@ export const experiences: Experience[] = [
     role: "Senior Software Engineer · Technical Lead",
     period: "Jul 2020 – Jan 2025",
     points: [
-      "Designed RESTful APIs with Node.js and NestJS and built React/Angular frontends integrated with third-party services.",
-      "Led web applications from inception to deployment; established and maintained CI/CD pipelines on AWS.",
-      "Configured highly available, scalable AWS infrastructure across multiple projects.",
-      "Conducted onsite knowledge transfer in the US, mentored junior developers, and ran regular code reviews.",
+      "Grew from engineer to Technical Lead of a 16-person offshore + US team delivering an enterprise government platform.",
+      "Designed RESTful APIs with Node.js/NestJS and built React and Angular frontends integrated with third-party services.",
+      "Took web applications from inception to production; owned the AWS infrastructure and CI/CD pipelines behind them.",
+      "Delivered onsite knowledge transfer to client teams in the US; mentored junior developers and ran regular code reviews.",
     ],
   },
   {
@@ -49,7 +52,7 @@ export const experiences: Experience[] = [
     points: [
       "Designed and implemented APIs handling requests between applications and databases.",
       "Built responsive frontend components with HTML, CSS, modern JavaScript (ES6+), and React.",
-      "Collaborated with frontend developers, designers, and product managers to ship high-quality web apps.",
+      "Collaborated with designers and product managers to ship high-quality web apps.",
     ],
   },
 ];
@@ -86,6 +89,6 @@ export const education = {
   school: "Da Nang University of Science & Technology",
   degree: "Engineer's Degree, Information Technology",
   period: "2016 – 2020",
+  /** Extra credentials shown inside the Education card. */
+  extras: ["TOEIC 850 — English proficiency"],
 } as const;
-
-export const certificates = ["TOEIC 850"] as const;

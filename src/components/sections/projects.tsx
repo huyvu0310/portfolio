@@ -25,7 +25,8 @@ function ProjectCover({ project }: { project: Project }) {
           alt={`${project.name} cover`}
           fill
           sizes="(min-width: 640px) 50vw, 100vw"
-          className="object-cover"
+          // contain, not cover: covers are wordmark logos that must never crop
+          className="object-contain p-5"
         />
       ) : (
         <span

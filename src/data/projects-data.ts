@@ -22,12 +22,12 @@ export const projects: Project[] = [
     name: "Repeat.gg",
     image: "/repeat.webp",
     details: [
-      "Developed features for a large-scale esports tournament platform serving millions of users.",
-      "Built tournament registration, matchmaking, rewards, and player engagement features.",
-      "Designed and implemented scalable backend services using NestJS and Kafka.",
-      "Developed end-to-end features across React/Next.js frontend and backend microservices.",
-      "Contributed to platform performance, reliability, and user retention initiatives.",
+      "Esports tournaments run on tight schedules with real prize money — registration, matchmaking, and reward payouts have to stay correct under heavy concurrent load.",
+      "Owned features end-to-end: from Next.js UI through NestJS microservices communicating over Kafka.",
+      "Worked on the PHP/Symfony → NestJS migration path, modernizing game-integration services without downtime for live tournaments.",
+      "Collaborated in a ~30-person product team across engagement, retention, and platform-reliability initiatives.",
     ],
+    links: [{ label: "repeat.gg", url: "https://www.repeat.gg" }],
     color: "#8b5cf6",
     blurb:
       "Large-scale esports tournament platform serving millions of users — tournament registration, matchmaking, rewards, and player engagement.",
@@ -39,10 +39,10 @@ export const projects: Project[] = [
   {
     name: "Nuro",
     details: [
-      "Built full-stack features using React, Fastify, ORPC, and PostgreSQL.",
-      "Designed type-safe APIs and data models for operational workflows.",
-      "Collaborated closely with product and design teams on user-facing functionality.",
-      "Contributed to system architecture and performance optimization.",
+      "Logistics operations juggle dispatch, tracking, and exceptions in real time — Nuro layers AI over these workflows to reduce manual coordination.",
+      "Built full-stack features on a fully type-safe chain: React → ORPC → Fastify → Drizzle → PostgreSQL, so API contract drift is caught at compile time.",
+      "Worked directly with product and design in a 7-person team, shaping features from concept to shipped UI.",
+      "Contributed to system architecture and query-level performance work as data volume grew.",
     ],
     color: "#0ea5e9",
     blurb:
@@ -56,11 +56,12 @@ export const projects: Project[] = [
     name: "Acconto",
     image: "/acconto.webp",
     details: [
-      "Built AI-powered document processing workflows using OpenAI and AWS Textract.",
-      "Developed backend services for document extraction, validation, and workflow automation.",
-      "Implemented React-based interfaces for document review and approval processes.",
-      "Integrated cloud-native AWS services for scalable document processing.",
+      "Accounting teams lose hours to manual document entry — Acconto extracts, validates, and routes financial documents automatically.",
+      "Built the extraction pipeline combining AWS Textract (OCR) with OpenAI models for field-level validation and classification.",
+      "Designed the human-in-the-loop review flow in React so accountants approve edge cases instead of retyping documents.",
+      "In a 4-person team, owned backend architecture decisions across the document workflow services.",
     ],
+    links: [{ label: "acconto.ai", url: "https://acconto.ai" }],
     color: "#10a37f",
     blurb:
       "Intelligent document processing platform — AI-powered extraction, validation, and workflow automation with OpenAI and AWS Textract.",
@@ -72,11 +73,10 @@ export const projects: Project[] = [
   {
     name: "DOE CPT",
     details: [
-      "Led a team of 16 developers, including offshore and US-based engineers.",
-      "Designed and reviewed system architecture for enterprise-scale government applications.",
-      "Coordinated technical delivery across multiple teams and stakeholders.",
-      "Mentored engineers and established engineering best practices.",
-      "Built cloud-native services using NestJS, PostgreSQL, and AWS.",
+      "Government platforms demand strict compliance, audit trails, and zero-surprise releases — while coordinating engineers across two continents and time zones.",
+      "Led 16 developers (offshore + US-based) as Technical Lead: owned architecture reviews, delivery quality, and stakeholder communication.",
+      "Established the team's engineering practices — code review standards, branching strategy, and release process — that outlived the project phase.",
+      "Stayed hands-on: built cloud-native services with NestJS, PostgreSQL, and AWS alongside the team.",
     ],
     color: "#6366f1",
     blurb:
@@ -90,10 +90,10 @@ export const projects: Project[] = [
     name: "VizPlatform",
     image: "/vizplatform.webp",
     details: [
-      "Developed reusable platform modules: authentication, audit logging, multi-language support, and user management.",
-      "Built scalable microservice architecture deployed on AWS.",
-      "Enabled multiple enterprise products to accelerate development by reusing shared platform components.",
-      "Designed module versioning strategy with automated git tagging and release processes.",
+      "Every new enterprise product was rebuilding auth, audit logging, and user management from scratch — VizPlatform turned those into shared, versioned platform modules.",
+      "Designed the module versioning strategy with automated git tagging and release-note generation, so products could upgrade platform modules safely and independently.",
+      "Built the microservice architecture on AWS that multiple enterprise products now deploy on.",
+      "The shared components measurably accelerated new product spin-up across the organization.",
     ],
     color: "#0d9488",
     blurb:
@@ -106,8 +106,9 @@ export const projects: Project[] = [
   {
     name: "VizBPP",
     details: [
-      "Led a 10-developer team building a microservice product on the shared Viz platform.",
-      "Owned architecture reviews and delivery quality across the product.",
+      "First product built on the shared Viz platform — proving the platform's module reuse model in production.",
+      "Led the 10-developer team: owned architecture reviews, delivery quality, and coordination with the platform team.",
+      "Fed real-world integration feedback back into the platform modules, improving them for every later product.",
     ],
     color: "#f59e0b",
     blurb:

@@ -35,7 +35,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden px-5 pt-16"
+      className="relative flex min-h-screen items-center overflow-hidden px-5 pb-16 pt-28 lg:pt-16"
     >
       {/* layered background: grid + particles + warm glow (parallax depths) */}
       <motion.div
