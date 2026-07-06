@@ -105,62 +105,9 @@ body {
   color: transparent;
 }
 
-/* CSS-only 3D tech orbit: ring spins, chips counter-rotate to face viewer. */
-.orbit-stage {
-  perspective: 1100px;
-  height: 190px;
-  max-width: 580px;
-}
-.orbit-tilt {
-  height: 100%;
-  transform: rotateX(-12deg);
-  transform-style: preserve-3d;
-}
-.orbit-ring {
-  position: relative;
-  height: 100%;
-  transform-style: preserve-3d;
-  animation: orbit-spin 30s linear infinite;
-}
-.orbit-stage:hover .orbit-ring,
-.orbit-stage:hover .orbit-chip {
-  animation-play-state: paused;
-}
-.orbit-item {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  margin: -24px 0 0 -24px;
-  transform: rotateY(var(--angle)) translateZ(235px);
-  transform-style: preserve-3d;
-}
-.orbit-chip {
-  animation: orbit-counter-spin 30s linear infinite;
-}
-@keyframes orbit-spin {
-  to {
-    transform: rotateY(360deg);
-  }
-}
-@keyframes orbit-counter-spin {
-  from {
-    transform: rotateX(12deg) rotateY(calc(var(--angle) * -1));
-  }
-  to {
-    transform: rotateX(12deg) rotateY(calc(var(--angle) * -1 - 360deg));
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .orbit-ring,
-  .orbit-chip {
-    animation: none;
-  }
-  /* Static ring: chips still face the viewer instead of edge-on/mirrored */
-  .orbit-chip {
-    transform: rotateX(12deg) rotateY(calc(var(--angle) * -1));
   }
 }
 
