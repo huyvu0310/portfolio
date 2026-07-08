@@ -7,6 +7,8 @@ export type Experience = {
   /** Optional context line rendered under the role (e.g. concurrent roles). */
   note?: string;
   points: string[];
+  /** Core stack per engagement — rendered as the service-history mono stack line. */
+  tech?: string[];
 };
 
 export const experiences: Experience[] = [
@@ -20,6 +22,7 @@ export const experiences: Experience[] = [
       "Lead the migration of legacy PHP/Symfony services to NestJS, retiring legacy infrastructure while keeping the platform live for its users.",
       "Model and tune MySQL/MongoDB schemas for large-scale tournament data; guard regressions with Jest test coverage.",
     ],
+    tech: ["nestjs", "next.js", "lambda", "kafka", "mysql", "mongodb"],
   },
   {
     company: "Original Ventures",
@@ -33,6 +36,7 @@ export const experiences: Experience[] = [
       "Shipped complex domain features (pharmacy workflows, rental systems) without breaking existing API consumers.",
       "Hardened observability and CI/CD workflows, shortening debugging cycles and making releases predictable.",
     ],
+    tech: ["nestjs", "lambda", "ecs fargate", "mysql"],
   },
   {
     company: "DataHouse Asia",
@@ -44,6 +48,7 @@ export const experiences: Experience[] = [
       "Took web applications from inception to production; owned the AWS infrastructure and CI/CD pipelines behind them.",
       "Delivered onsite knowledge transfer to client teams in the US; mentored junior developers and ran regular code reviews.",
     ],
+    tech: ["nestjs", "react", "angular", "aws", "gitlab ci/cd"],
   },
   {
     company: "Technocom",
@@ -54,6 +59,7 @@ export const experiences: Experience[] = [
       "Built responsive frontend components with HTML, CSS, modern JavaScript (ES6+), and React.",
       "Collaborated with designers and product managers to ship high-quality web apps.",
     ],
+    tech: ["react", "javascript"],
   },
 ];
 

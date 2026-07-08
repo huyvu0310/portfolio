@@ -44,7 +44,7 @@ export function Navbar() {
       <nav className="mx-auto grid h-16 max-w-5xl grid-cols-[1fr_auto_1fr] items-center px-5">
         {/* Left: branded monogram + wordmark */}
         <a href="#hero" className="flex items-center gap-2 justify-self-start">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent-2 to-accent text-sm font-bold text-white">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-sm font-bold text-background">
             {(() => {
               const parts = profile.name.split(" ");
               return `${parts[0][0]}${parts[parts.length - 1][0]}`;
@@ -62,7 +62,7 @@ export function Navbar() {
             <li key={id}>
               <a
                 href={`#${id}`}
-                className={`text-sm transition-colors hover:text-accent ${
+                className={`font-mono text-xs transition-colors hover:text-accent ${
                   active === id ? "text-accent" : "text-muted"
                 }`}
               >
@@ -99,7 +99,7 @@ export function Navbar() {
               <a
                 href={`#${id}`}
                 onClick={() => setMenuOpen(false)}
-                className={`block rounded-md px-2 py-2 text-sm transition-colors hover:bg-accent-soft ${
+                className={`block rounded-md px-2 py-2 font-mono text-xs transition-colors hover:bg-accent-soft ${
                   active === id ? "text-accent" : "text-muted"
                 }`}
               >

@@ -16,7 +16,9 @@ function ProjectCover({ project }: { project: Project }) {
     <div
       className="relative flex h-32 items-center justify-center overflow-hidden"
       style={{
-        background: `linear-gradient(135deg, color-mix(in srgb, ${project.color} 16%, transparent), color-mix(in srgb, ${project.color} 5%, transparent), transparent)`,
+        // Covers stay light "screen" panels in both themes — most project
+        // logos are dark wordmarks that would vanish on the night-ops bg.
+        background: `linear-gradient(135deg, color-mix(in srgb, ${project.color} 14%, #f3f6fa), color-mix(in srgb, ${project.color} 5%, #f3f6fa))`,
       }}
     >
       {project.image ? (
@@ -36,7 +38,7 @@ function ProjectCover({ project }: { project: Project }) {
           {project.name.replace(/[^A-Za-z]/g, "").slice(0, 2)}
         </span>
       )}
-      <span className="absolute right-4 top-4 rounded-full border border-border bg-background/70 px-3 py-1 text-xs text-muted backdrop-blur">
+      <span className="absolute right-4 top-4 rounded-full bg-[#101d30]/70 px-3 py-1 font-mono text-[11px] text-white backdrop-blur">
         {project.role}
       </span>
     </div>
@@ -66,7 +68,7 @@ function CardTrigger({ project, onOpen }: { project: Project; onOpen: () => void
 }
 
 const caseStudyHint = (
-  <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+  <span className="mt-3 inline-flex items-center gap-1 font-mono text-xs font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
     Case study <i aria-hidden className="ri-arrow-right-line" />
   </span>
 );
@@ -140,7 +142,7 @@ export function Projects() {
                       />
                       {p.name}
                     </h4>
-                    <span className="shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 text-xs text-muted">
+                    <span className="shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] text-muted">
                       {p.role}
                     </span>
                   </div>

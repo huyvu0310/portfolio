@@ -5,35 +5,37 @@
 /* Enable class-based dark mode (toggled by next-themes) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- Design tokens: light theme (warm) ---------- */
+/* ---------- Design tokens: "Day Shift" light theme (secondary) ---------- */
 :root {
-  --background: #fdf8f5;
-  --foreground: #1c1714;
-  --muted: #6f655f; /* ≥4.5:1 on background & cards (WCAG AA small text) */
+  --background: #f2f5f9;
+  --foreground: #101d30;
+  --muted: #4d6076; /* ≥4.5:1 on background & cards (WCAG AA small text) */
   --card: #ffffff;
-  --border: #efe5df;
-  --grid: rgba(28, 23, 20, 0.04);
-  --accent: #d8400e; /* orange-red, darkened to ~4.5:1 on white */
-  --accent-2: #ff8a2b; /* warm orange (gradient start) */
-  --accent-soft: #fdeee6;
-  --glow: rgba(239, 77, 24, 0.16);
+  --border: #d8e0ea;
+  --grid: rgba(16, 29, 48, 0.05);
+  --accent: #0b7ca8; /* telemetry cyan, darkened to ~4.5:1 on white */
+  --accent-2: #b45309; /* telemetry amber, darkened for light bg */
+  --accent-soft: #e2f1f8;
+  --ok: #0e9f5d;
+  --glow: rgba(11, 124, 168, 0.14);
 }
 
-/* ---------- Design tokens: dark theme ---------- */
+/* ---------- "Night Ops" dark theme — the primary identity ---------- */
 .dark {
-  --background: #14100e;
-  --foreground: #f5efea;
-  --muted: #a89f99;
-  --card: #1d1714;
-  --border: #2e2521;
-  --grid: rgba(245, 239, 234, 0.04);
-  --accent: #ff7338;
-  --accent-2: #ffae5c;
-  --accent-soft: #2a1c14;
-  --glow: rgba(255, 115, 56, 0.18);
+  --background: #0b1017;
+  --foreground: #e8eef6;
+  --muted: #8fa3bd;
+  --card: #0e1520;
+  --border: #1b2432;
+  --grid: rgba(124, 141, 166, 0.05);
+  --accent: #53c7f0;
+  --accent-2: #f5a524;
+  --accent-soft: #0e2233;
+  --ok: #3ad98a;
+  --glow: rgba(83, 199, 240, 0.13);
 }
 
-/* Expose tokens to Tailwind utilities (bg-accent, text-muted, from-accent-2…) */
+/* Expose tokens to Tailwind utilities (bg-accent, text-muted, text-ok…) */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -43,8 +45,9 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-accent-soft: var(--accent-soft);
-  --font-sans: var(--font-jetbrains-mono);
-  --font-mono: var(--font-jetbrains-mono);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
 /* Default border color — kept in the base layer so Tailwind utilities
@@ -68,7 +71,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), ui-monospace, "SFMono-Regular", monospace;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -87,19 +90,23 @@ body {
 
 /* ---------- Reusable design utilities ---------- */
 
-/* Faint blueprint grid for hero background */
+/* Faint ops-grid for hero background */
 .bg-grid {
   background-image:
     linear-gradient(to right, var(--grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 58px 58px;
+  background-size: 44px 44px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 55%, transparent 100%);
 }
 
-/* Warm accent text gradient (used on the highlighted heading word) */
+/* Cyan text gradient (used on highlighted heading words) */
 .text-gradient {
-  background: linear-gradient(115deg, var(--accent-2), var(--accent));
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--accent) 55%, var(--foreground)),
+    var(--accent)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -193,13 +200,59 @@ body {
   color: var(--foreground);
 }
 
-/* Frosted glass surface for stat cards — opaque enough to stay readable
-   over the busy 3D wireframe behind the hero stats */
-.glass {
-  background: color-mix(in srgb, var(--card) 82%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
+/* ---------- Hero architecture diagram (Night Ops signature) ---------- */
+
+/* Wire between two nodes; a packet dot travels along it. */
+.wire {
+  position: relative;
+  flex: 1;
+  min-width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), var(--accent));
+}
+.wire::after {
+  /* arrowhead */
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -2.5px;
+  border-left: 6px solid var(--accent);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+}
+.wire-packet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: packet-travel 2.8s linear infinite;
+}
+@keyframes packet-travel {
+  from {
+    left: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    left: calc(100% - 5px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wire-packet {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 /* Print / static snapshots: scroll-reveal entrances never fire in print,

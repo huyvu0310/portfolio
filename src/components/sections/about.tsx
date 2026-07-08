@@ -40,7 +40,7 @@ export function About() {
           <div className="relative h-full">
             <div
               aria-hidden
-              className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-accent-2/25 to-accent/10 blur-xl"
+              className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-accent/20 to-accent/5 blur-xl"
             />
             <div className="relative h-full min-h-80 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-accent-soft to-card">
               {/* faint grid keeps the backdrop from reading flat */}

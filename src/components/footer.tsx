@@ -13,7 +13,7 @@ export function Footer() {
         {/* Brand */}
         <div>
           <p className="flex items-center gap-2 text-base font-bold tracking-tight">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent-2 to-accent text-sm font-bold text-white">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-sm font-bold text-background">
               VD
             </span>
             {profile.name}
@@ -26,7 +26,7 @@ export function Footer() {
 
         {/* Site nav */}
         <nav aria-label="Footer">
-          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">
+          <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted">
             Explore
           </h3>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
@@ -45,7 +45,7 @@ export function Footer() {
 
         {/* Connect */}
         <div>
-          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">
+          <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted">
             Connect
           </h3>
           <ul className="space-y-2">

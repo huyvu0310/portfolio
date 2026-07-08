@@ -14,7 +14,7 @@ export function Education() {
             <div>
               <h3 className="font-semibold">{education.school}</h3>
               <p className="mt-1 text-sm text-muted">{education.degree}</p>
-              <p className="mt-1 text-sm text-muted">{education.period}</p>
+              <p className="mt-1 font-mono text-xs text-accent-2">{education.period}</p>
               {/* extra credentials (language certificates, …) live in the same card */}
               <ul className="mt-3 space-y-1.5 border-t border-border pt-3">
                 {education.extras.map((extra) => (

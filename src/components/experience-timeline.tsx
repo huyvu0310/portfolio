@@ -1,80 +1,63 @@
-"use client";
-
-import { motion, useScroll, useSpring } from "framer-motion";
-import { useRef } from "react";
 import type { Experience } from "@/data/portfolio-data";
-import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Reveal } from "./reveal";
+import { Spotlight } from "./ui/spotlight";
 
 /**
- * Experience timeline whose connector line draws itself as the section
- * scrolls past; dots ignite when the fill reaches them. Reduced motion →
- * fully drawn static line.
+ * Night Ops "service history": each engagement is a log-style record —
+ * amber mono period + cyan mono stack in the left rail, company/role and
+ * impact bullets on the right. No timeline rail; the periods carry order.
  */
 export function ExperienceTimeline({
   items,
 }: {
   items: readonly Experience[];
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.75", "end 0.55"],
-  });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
-
   return (
-    <div ref={ref} className="relative ml-2 pl-8">
-      {/* base line + scroll-drawn accent fill */}
-      <span aria-hidden className="absolute left-0 top-0 h-full w-px bg-border" />
-      <motion.span
-        aria-hidden
-        className="absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-accent-2 to-accent"
-        style={{ scaleY: reduced ? 1 : scaleY }}
-      />
-
+    <div className="space-y-4">
       {items.map((exp) => (
         <Reveal key={exp.company}>
-          <div className="relative pb-12 last:pb-0">
-            {/* milestone marker — static gradient node centered on the line */}
-            <span
-              aria-hidden
-              className="absolute -left-[3.125rem] top-0 grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent-2 to-accent text-base text-white shadow-lg shadow-accent/25 ring-4 ring-background"
-            >
-              <i className="ri-briefcase-4-line" />
-            </span>
-
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <h3 className="text-lg font-semibold">{exp.company}</h3>
-              <span className="rounded-full border border-border bg-card px-3 py-0.5 text-xs font-medium text-muted">
-                {exp.period}
-              </span>
+          <Spotlight
+            as="article"
+            className="grid gap-x-8 gap-y-3 rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/40 sm:p-6 md:grid-cols-[160px_1fr]"
+          >
+            {/* left rail: when + with what */}
+            <div className="flex flex-row flex-wrap items-baseline gap-x-4 gap-y-2 font-mono text-xs md:flex-col md:items-start">
+              <span className="whitespace-nowrap text-accent-2">{exp.period}</span>
+              {exp.tech && (
+                <span className="leading-relaxed text-accent/80 md:mt-2">
+                  {exp.tech.join(" · ")}
+                </span>
+              )}
             </div>
-            <p className="mt-0.5 text-sm font-medium text-accent">{exp.role}</p>
-            {exp.note && (
-              <p className="mt-0.5 text-xs italic text-muted">
-                <i aria-hidden className="ri-information-line mr-1" />
-                {exp.note}
-              </p>
-            )}
 
-            <ul className="mt-3 space-y-2">
-              {exp.points.map((point) => (
-                <li
-                  key={point}
-                  className="flex gap-2 text-sm leading-relaxed text-muted"
-                >
-                  <i
-                    aria-hidden
-                    className="ri-arrow-right-s-line mt-0.5 shrink-0 text-accent"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            {/* right: engagement record */}
+            <div>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                <h3 className="text-lg font-bold tracking-tight">{exp.company}</h3>
+                <p className="text-sm font-medium text-accent">{exp.role}</p>
+              </div>
+              {exp.note && (
+                <p className="mt-0.5 text-xs italic text-muted">
+                  <i aria-hidden className="ri-information-line mr-1" />
+                  {exp.note}
+                </p>
+              )}
+
+              <ul className="mt-3 space-y-2">
+                {exp.points.map((point) => (
+                  <li
+                    key={point}
+                    className="flex gap-2 text-sm leading-relaxed text-muted"
+                  >
+                    <span aria-hidden className="select-none text-accent">
+                      ›
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Spotlight>
         </Reveal>
       ))}
     </div>

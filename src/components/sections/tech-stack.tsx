@@ -14,7 +14,7 @@ export function TechStack() {
           {skillGroups.map((group, i) => (
             <Reveal key={group.title} delay={i * 0.08} variant="blur">
               <Spotlight className="h-full rounded-2xl border border-border bg-card p-6">
-                <h3 className="mb-4 flex items-center gap-2.5 text-sm font-semibold uppercase tracking-wider text-muted">
+                <h3 className="mb-4 flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted">
                   <span
                     className="grid h-8 w-8 place-items-center rounded-lg text-base"
                     style={{

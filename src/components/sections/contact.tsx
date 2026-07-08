@@ -21,10 +21,10 @@ export function Contact() {
     <section id="contact">
       <div className="mx-auto max-w-5xl px-5 py-24 text-center">
         <Reveal>
-          <p className="mb-2 text-sm font-medium uppercase tracking-[0.2em] text-accent">
+          <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent">
             07 — Contact
           </p>
-          <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
+          <h2 className="text-balance text-3xl font-bold tracking-tight md:text-5xl">
             Let&apos;s build something together
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted">
@@ -37,14 +37,14 @@ export function Contact() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-2 to-accent px-6 py-3 text-sm font-bold text-white shadow-lg shadow-accent/25 transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-mono text-[13px] font-bold text-background shadow-lg shadow-accent/20 transition-transform hover:-translate-y-0.5"
             >
               <i aria-hidden className="ri-mail-send-line" /> {profile.email}
             </a>
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium transition-colors hover:border-accent/40 hover:text-accent"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 font-mono text-[13px] font-medium transition-colors hover:border-accent/50 hover:text-accent"
             >
               <i aria-hidden className={copied ? "ri-check-line" : "ri-file-copy-line"} />
               {copied ? "Copied!" : "Copy"}

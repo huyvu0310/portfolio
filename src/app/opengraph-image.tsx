@@ -5,7 +5,7 @@ export const alt = `${profile.name} — ${profile.title}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Social share card: warm-dark backdrop matching the site's identity. */
+/** Social share card: Night Ops backdrop matching the site's identity. */
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -17,8 +17,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "linear-gradient(135deg, #14100e 0%, #241812 100%)",
-          color: "#f5efea",
+          background: "linear-gradient(135deg, #0b1017 0%, #0e1c2b 100%)",
+          color: "#e8eef6",
         }}
       >
         <div
@@ -29,7 +29,7 @@ export default function OpengraphImage() {
             fontSize: 28,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "#ff8a2b",
+            color: "#53c7f0",
           }}
         >
           Senior Software Engineer · Former Technical Lead
@@ -40,19 +40,19 @@ export default function OpengraphImage() {
         <div
           style={{
             display: "flex",
-            fontSize: 64,
+            fontSize: 56,
             fontWeight: 700,
-            color: "#ff7338",
+            color: "#8fa3bd",
             marginTop: 8,
           }}
         >
-          Built for scale.
+          I keep large systems fast, cheap, and boring.
         </div>
         <div
           style={{
             display: "flex",
             fontSize: 30,
-            color: "#a89f99",
+            color: "#f5a524",
             marginTop: 40,
             maxWidth: 900,
           }}
